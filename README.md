@@ -27,13 +27,12 @@ The site is in Chinese and is designed for phones.
 - **Fonts come from Google Fonts.** Google can see your IP address and which groups of characters were loaded.
 - The host, Cloudflare, may keep basic access logs. These don't include what you wrote.
 
-## Things worth borrowing
+## How it works
 
-If you build something similar, these parts took the most work:
-
-- [Chinese line breaking](src/core/layout.ts), which keeps words together and avoids a single character on the last line
-- [One drawing path](src/core/render.ts) for both the preview and the exported picture
-- [Saving pictures on phones](src/core/export.ts), including inside the Instagram, LINE and Threads browsers
+- **Chinese text breaks where it should.** A canvas (the browser's drawing area) can't wrap text by itself. We mark the places where a line may break, keep punctuation off the start of a line, keep English words whole, and then search for the largest size that fits. See [`layout.ts`](src/core/layout.ts).
+- **What you see is what you save.** The preview and the exported picture use the same drawing code and the same pixel positions. See [`render.ts`](src/core/render.ts).
+- **Saving works on iPhones.** Safari opens the share menu only during your tap. The picture is made at once, without waiting, so the tap still counts. See [`export.ts`](src/core/export.ts).
+- **Fonts arrive in pieces.** A full Chinese font is large, so the browser fetches only the characters you typed. The site checks that they have all arrived before it lets you export. See [`fonts.ts`](src/core/fonts.ts).
 
 ## Run it on your computer
 
